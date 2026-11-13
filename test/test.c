@@ -6,7 +6,7 @@ void test1 (Palalloc* pool)
 {
     printf("Test1 Linking: ");
     pal_destroy(pool);
-    pal_init(pool);
+    pal_init(pool, 0);
 
     void* ptr = pal_alloc(pool, 8);
 
@@ -33,7 +33,7 @@ void test2 (Palalloc* pool)
 {
     printf("Test2 Pool overflows: ");
     pal_destroy(pool);
-    pal_init(pool);
+    pal_init(pool, 0);
 
     void* ptrs[600];
     int idx = 0;
@@ -63,7 +63,7 @@ void test3 (Palalloc* pool)
 {
     printf("Test3 Free: ");
     pal_destroy(pool);
-    pal_init(pool);
+    pal_init(pool, 0);
 
     void* ptr1 = pal_alloc(pool, 8);
     pal_free(pool, ptr1, 8);
@@ -103,7 +103,7 @@ void test4 (Palalloc* pool)
 {
     printf("Test4 Split: ");
     pal_destroy(pool);
-    pal_init(pool);
+    pal_init(pool, 0);
 
     for (int i = 0; i < 512; ++i)
     {

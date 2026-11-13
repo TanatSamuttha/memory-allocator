@@ -1,10 +1,10 @@
 testc:
-	gcc Test/test.c -o test -O0 -Isource
-	./test
+	gcc test/test.c -o test_exe -O0 -Isource
+	./test_exe
 
 testcpp:
-	g++ Test/test.cpp -o test -O0 -Isource
-	./test
+	g++ test/test.cpp -o test_exe -O0 -Isource
+	./test_exe
 
 buildbenchmark:
 	g++ Benchmark/benchmark.cpp -o benchmark -O3 -Isource

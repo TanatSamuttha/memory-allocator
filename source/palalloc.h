@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 typedef struct Palalloc
 {
@@ -13,6 +14,7 @@ typedef struct Palalloc
     uint32_t poolCap;
     uint32_t classCount;
     uint32_t classCap;
+    uint32_t bound;
     bool initialized;
 } Palalloc;
 
@@ -151,7 +153,7 @@ void pal_split (Palalloc* poolObject, uint8_t** resPtr, uint32_t idx, uint32_t s
     }
 }
 
-void pal_init (Palalloc* poolObject)
+void pal_init (Palalloc* poolObject, uint32_t bound)
 {
     if (poolObject->initialized) return;
     poolObject->poolCap = 1;
@@ -161,6 +163,7 @@ void pal_init (Palalloc* poolObject)
     poolObject->pools = (uint8_t**)malloc(sizeof(uint8_t*));
     poolObject->heads = (uint8_t**)malloc(sizeof(uint8_t*));
     poolObject->sizeClasses = (uint32_t*)malloc(sizeof(uint32_t));
+    poolObject->bound = bound;
     poolObject->initialized = true;
 }
 
@@ -183,6 +186,9 @@ void pal_destroy (Palalloc* poolObject)
 void* pal_alloc (Palalloc* poolObject, uint32_t size)
 {
     if (size < 8) size = 8;
+    
+    if (poolObject->bound && size > poolObject->bound)
+        return malloc(size);
 
     uint32_t idx = pal_findIdx(poolObject, 0, size);
 
@@ -231,6 +237,11 @@ void* pal_alloc (Palalloc* poolObject, uint32_t size)
 
 void pal_free (Palalloc* poolObject, void* _memory, uint32_t size)
 {
+    if (size < 8) size = 8;
+    
+    if (poolObject->bound && size > poolObject->bound)
+        free(_memory);
+
     uint32_t idx = pal_findIdx(poolObject, 0, size);
 
     *(uint8_t**)_memory = poolObject->heads[idx];

@@ -8,7 +8,7 @@ void test1 ()
 {
     std::cout << "Test1 Linking: ";
     pal_destroy(&pool);
-    pal_init(&pool);
+    pal_init(&pool, 0);
     void* ptr = pal_alloc(&pool, 8);
 
     void* past = pool.heads[0];
@@ -34,7 +34,7 @@ void test2 ()
 {
     std::cout << "Test2 Pool overflows: ";
     pal_destroy(&pool);
-    pal_init(&pool);
+    pal_init(&pool, 0);
     std::vector<void*> ptrs;
     for (int i = 0; i < 512; ++i)
     {
@@ -61,7 +61,7 @@ void test3 ()
 {
     std::cout << "Test3 Free: ";
     pal_destroy(&pool);
-    pal_init(&pool);
+    pal_init(&pool, 0);
 
     void* ptr1 = pal_alloc(&pool, 8);
     pal_free(&pool, ptr1, 8);
@@ -101,7 +101,7 @@ void test4 ()
 {
     std::cout << "Test4 Split: ";
     pal_destroy(&pool);
-    pal_init(&pool);
+    pal_init(&pool, 0);
 
     for (int i = 0; i < 512; ++i)
     {
